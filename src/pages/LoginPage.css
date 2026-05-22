@@ -1,0 +1,156 @@
+/* ===== LOGIN PAGE ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;1,400&display=swap');
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f2ece7 50%);
+  padding: 1rem;
+}
+
+.login-card {
+  background: #fefcf8;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2);
+  padding: 2.8rem 2.4rem 2.4rem;
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Brand / Logo */
+.login-card__brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.login-card__logo {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-card__divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b09070 30%, #b09070 70%, transparent);
+  margin-bottom: 1.4rem;
+}
+
+.login-card__sub {
+  font-family: 'Cormorant Garant', Georgia, serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #8a7060;
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 2rem;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.login-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5a4a3a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.login-form__input {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d8cfc8;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: inherit;
+}
+
+.login-form__input:focus {
+  border-color: #2d5a27;
+  box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+}
+
+.login-form__input::placeholder {
+  color: #c0b0a0;
+}
+
+.login-form__error {
+  font-size: 0.75rem;
+  color: #8b1a2e;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(139, 26, 46, 0.06);
+  border-left: 3px solid #8b1a2e;
+  border-radius: 2px;
+}
+
+.login-form__remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7a6a5a;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-form__remember input[type="checkbox"] {
+  accent-color: #2d5a27;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.login-form__btn {
+  padding: 0.85rem;
+  background: #2d5a27;
+  color: #fefcf8;
+  border: none;
+  border-radius: 15px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 0.4rem;
+}
+
+.login-form__btn:hover:not(:disabled) {
+  background: #3a7233;
+}
+
+.login-form__btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.login-form__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 2.2rem 1.4rem 2rem;
+  }
+  .login-card__logo {
+    width: 180px;
+  }
+}

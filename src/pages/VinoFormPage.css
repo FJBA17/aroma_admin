@@ -1,0 +1,195 @@
+.vino-form-page__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.vino-form-page__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  font-size: 0.82rem;
+  color: #666;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  transition: color 0.15s;
+}
+
+.btn-back:hover { color: #111; }
+
+.vino-form__state {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.vino-form {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 640px;
+  width: 100%;
+}
+
+.vino-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.vino-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.vino-form__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.vino-form__input {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #fafafa;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+
+.vino-form__input:focus {
+  border-color: #8a7060;
+  background: #fff;
+}
+
+.vino-form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.vino-form__images {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.vino-form__image-slot {
+  position: relative;
+}
+
+.vino-form__image-remove {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.vino-form__image-remove:hover { background: #a93226; }
+
+.vino-form__preview {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  display: block;
+}
+
+.vino-form__upload-btn {
+  width: 90px;
+  height: 90px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border: 1.5px dashed #ccc;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.4rem;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1.35;
+}
+
+.vino-form__upload-btn:hover:not(.vino-form__upload-btn--loading) {
+  background: #eaeaea;
+  border-color: #aaa;
+}
+
+.vino-form__upload-btn--loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vino-form__error {
+  font-size: 0.78rem;
+  color: #c0392b;
+}
+
+.vino-form__actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .vino-form-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .vino-form {
+    padding: 1.2rem;
+    border-radius: 8px;
+  }
+
+  .vino-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .vino-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .vino-form__actions .btn-primary,
+  .vino-form__actions .btn-sm {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+    font-size: 0.88rem;
+  }
+}

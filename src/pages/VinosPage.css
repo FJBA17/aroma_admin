@@ -1,0 +1,496 @@
+/* ===== VINOS ADMIN ===== */
+.vinos-admin__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+
+.vinos-admin__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.vinos-admin__state {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.vinos-admin__state--error {
+  color: #c0392b;
+}
+
+/* Botones globales */
+.btn-primary {
+  padding: 0.55rem 1.1rem;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.75; }
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  background: #e8e8e8;
+  color: #333;
+  border-radius: 5px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-sm:hover { background: #d4d4d4; }
+
+.btn-sm--danger {
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #e5b4b0;
+}
+
+.btn-sm--danger:hover { background: #fdf0ef; }
+
+.btn-sm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== GRID DE TARJETAS ===== */
+.vinos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.4rem;
+}
+
+/* ===== TARJETA DE VINO ===== */
+.vino-card-admin {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.vino-card-admin:hover {
+  box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.vino-card-admin--inactive {
+  opacity: 0.6;
+}
+
+/* Imagen */
+.vino-card-admin__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #f0ece6;
+}
+
+.vino-card-admin__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.vino-card-admin:hover .vino-card-admin__img {
+  transform: scale(1.04);
+}
+
+.vino-card-admin__no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0a090;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Overlay de acciones — aparece al hover */
+.vino-card-admin__actions-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.vino-card-admin:hover .vino-card-admin__actions-overlay {
+  opacity: 1;
+}
+
+.vino-card-admin__action-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1.5px solid #fff;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.18s, color 0.18s;
+}
+
+.vino-card-admin__action-btn:hover {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.vino-card-admin__action-btn--danger {
+  border-color: #f4a0a0;
+  color: #f4a0a0;
+  background: rgba(244,160,160,0.1);
+}
+
+.vino-card-admin__action-btn--danger:hover {
+  background: #8b1a2e;
+  border-color: #8b1a2e;
+  color: #fff;
+}
+
+.vino-card-admin__action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vino-card-admin__badge-off,
+.vino-card-admin__badge-stock {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vino-card-admin__badge-off {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.vino-card-admin__badge-stock {
+  background: #8b1a2e;
+  color: #fff;
+}
+
+/* Body */
+.vino-card-admin__body {
+  padding: 1rem 1rem 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vino-card-admin__nombre {
+  font-family: 'Cormorant Garant', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.vino-card-admin__desc {
+  font-size: 0.72rem;
+  color: #888;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Precios */
+.vino-card-admin__precios {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vino-card-admin__precio-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* Agrupa precio actual + tachado en columna */
+.vino-card-admin__precio-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.vino-card-admin__precio-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a7060;
+  min-width: 70px;
+}
+
+.vino-card-admin__precio {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.vino-card-admin__precio--caja {
+  color: #2d5a27;
+}
+
+.vino-card-admin__precio-tachado {
+  font-size: 0.72rem;
+  color: #bbb;
+  text-decoration: line-through;
+}
+
+.vino-card-admin__precio-row--caja .vino-card-admin__precio-label {
+  color: #2d5a27;
+}
+
+.vino-card-admin__stock {
+  font-size: 0.7rem;
+  color: #aaa;
+  margin-top: 0.3rem;
+  letter-spacing: 0.04em;
+}
+
+/* Footer */
+.vino-card-admin__footer {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Botones siempre visibles en footer */
+.vino-card-admin__footer-actions {
+  display: none; /* ocultos en desktop (los muestra el overlay) */
+  gap: 0.5rem;
+}
+
+.vino-card-admin__foot-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1.5px solid #ccc;
+  color: #333;
+  background: #f5f5f5;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.vino-card-admin__foot-btn:hover {
+  background: #e8e8e8;
+  border-color: #bbb;
+}
+
+.vino-card-admin__foot-btn--danger {
+  border-color: #e5b4b0;
+  color: #8b1a2e;
+  background: transparent;
+}
+
+.vino-card-admin__foot-btn--danger:hover {
+  background: #fdf0ef;
+}
+
+.vino-card-admin__foot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Switch row */
+.vino-card-admin__toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.vino-card-admin__toggle-label {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 0.04em;
+  min-width: 44px;
+  text-align: right;
+}
+
+.vino-card-admin__actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* ===== FAB ===== */
+.vino-fab {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  height: 52px;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: 26px;
+  background: #1a1a1a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.28);
+  z-index: 50;
+  transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+
+.vino-fab__icon {
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.vino-fab__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.vino-fab:hover {
+  background: #333;
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+/* ===== PAGINACIÓN ===== */
+.vinos-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+.vinos-pagination__btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  border: 1.5px solid #ddd;
+  background: #fff;
+  color: #333;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.vinos-pagination__btn:hover:not(:disabled) {
+  background: #f0f0f0;
+  border-color: #bbb;
+}
+
+.vinos-pagination__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vinos-pagination__info {
+  font-size: 0.8rem;
+  color: #888;
+  min-width: 50px;
+  text-align: center;
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  transition: background 0.25s;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.toggle-switch--on {
+  background: #2d7a3a;
+}
+
+.toggle-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-switch__thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 0.25s;
+}
+
+.toggle-switch--on .toggle-switch__thumb {
+  transform: translateX(18px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  /* En móvil: mostrar botones en footer, ocultar overlay */
+  .vino-card-admin__actions-overlay {
+    display: none;
+  }
+
+  .vino-card-admin__footer-actions {
+    display: flex;
+  }
+
+  .vinos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .vino-card-admin__nombre {
+    font-size: 0.92rem;
+  }
+}
+
